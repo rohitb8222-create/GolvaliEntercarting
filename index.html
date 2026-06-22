@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intercarting Monitor System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen pb-12 select-none">
+
+    <header class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-40 shadow-sm space-y-3">
+        <div class="flex justify-between items-center max-w-md mx-auto">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 p-2 rounded-xl text-white shadow-md shadow-blue-200">
+                    <i class="fa-solid fa-truck-fast text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="text-md font-bold tracking-tight text-slate-900">Intercarting Live</h1>
+                    <p class="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-ping"></span> Live Site Monitor
+                    </p>
+                </div>
+            </div>
+            <div class="bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-[11px] flex items-center gap-1.5 text-slate-600 font-medium">
+                <i class="fa-regular fa-clock text-amber-500"></i>
+                <span id="countdown" class="font-mono font-bold">60:00</span>
+            </div>
+        </div>
+
+        <div class="max-w-md mx-auto grid grid-cols-2 p-1 bg-slate-100 rounded-xl border border-slate-200">
+            <button onclick="switchView('entry')" id="btn-nav-entry" class="py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition duration-200 bg-white text-blue-600 shadow-xs cursor-pointer">
+                <i class="fa-solid fa-pen-to-square"></i> New Entry
+            </button>
+            <button onclick="switchView('dashboard')" id="btn-nav-dashboard" class="py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition duration-200 text-slate-500 hover:text-slate-800 cursor-pointer">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 mt-4">
+        
+        <div id="view-entry" class="space-y-5">
+            
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                <h2 class="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2 border-b pb-2 border-slate-100">
+                    <i class="fa-solid fa-square-poll-horizontal text-blue-600"></i> 1. Vehicle Data Entry
+                </h2>
+                
+                <form id="intercartingForm" class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Vehicle Number</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-truck absolute left-3 top-3.5 text-slate-400 text-xs"></i>
+                            <input type="text" id="vehicleNo" required placeholder="MH-15-AB-1234" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-9 pr-3 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white uppercase font-semibold transition shadow-inner">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Vendor Name</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-id-card absolute left-3 top-3.5 text-slate-400 text-xs"></i>
+                            <input type="text" id="vendorName" required placeholder="Vendor che naav taka" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-9 pr-3 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white transition shadow-inner">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Tonnage (MT)</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-weight-scale absolute left-3 top-3.5 text-slate-400 text-xs"></i>
+                            <input type="number" step="0.01" id="tonnage" required placeholder="0.00" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-9 pr-3 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white transition shadow-inner">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-100 text-sm transition duration-200 cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Gadi Save Kara (Google Sheet)
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-5 shadow-xs space-y-3">
+                <h2 class="text-sm font-bold text-amber-800 flex items-center gap-2 border-b pb-2 border-amber-200/60">
+                    <i class="fa-solid fa-camera text-amber-600"></i> 2. Live Site Situation Photo
+                </h2>
+                <p class="text-[11px] text-amber-700">Gadi nastaana jar sitre varchi par परिस्थिति send karaychi asel tar ithe click kara:</p>
+                
+                <div class="space-y-3">
+                    <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-amber-300 border-dashed rounded-xl cursor-pointer bg-white hover:bg-amber-100/50 transition">
+                        <div class="flex flex-col items-center justify-center pt-3 pb-3 text-center px-2">
+                            <i class="fa-solid fa-camera-retro text-amber-500 text-xl mb-1"></i>
+                            <p class="text-[11px] text-amber-700 font-bold" id="photo-label">Click here to Open Back Camera</p>
+                        </div>
+                        <input type="file" id="entryPhoto" accept="image/*" capture="environment" class="hidden" onchange="previewImage(this)">
+                    </label>
+                    <img id="preview" class="hidden w-full h-32 object-cover rounded-xl border border-amber-200 shadow-sm">
+                    
+                    <button type="button" onclick="submitIndependentPhoto()" id="photoBtn" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl text-xs transition duration-150 flex items-center justify-center gap-1.5 shadow-md shadow-amber-100">
+                        <i class="fa-solid fa-paper-plane"></i> Fattha Situation Photo Send Kara
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-dashboard" class="space-y-4 hidden">
+            
+            <div class="grid grid-cols-3 gap-2">
+                <div class="bg-white border border-slate-200 p-3 rounded-xl text-center shadow-xs">
+                    <p class="text-[10px] uppercase text-slate-400 font-bold tracking-wider">Vehicles</p>
+                    <h3 id="total-vehicles" class="text-md font-extrabold mt-0.5 text-blue-600">0</h3>
+                </div>
+                <div class="bg-white border border-slate-200 p-3 rounded-xl text-center shadow-xs">
+                    <p class="text-[10px] uppercase text-slate-400 font-bold tracking-wider">Trips</p>
+                    <h3 id="total-trips" class="text-md font-extrabold mt-0.5 text-amber-600">0</h3>
+                </div>
+                <div class="bg-white border border-slate-200 p-3 rounded-xl text-center shadow-xs">
+                    <p class="text-[10px] uppercase text-slate-400 font-bold tracking-wider">Weight</p>
+                    <h3 id="total-weight" class="text-md font-extrabold mt-0.5 text-emerald-600">0.00</h3>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <i class="fa-solid fa-list-check text-indigo-500"></i> Active Vehicles (Today's List)
+                </h2>
+                <div id="vehicle-chips-container" class="flex flex-wrap gap-2 pt-1">
+                    <span class="text-xs text-slate-400 italic py-2">Sadhya kontihi gadi register nahi...</span>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-image text-emerald-600"></i> Last Entry & Situation Photo
+                </h2>
+                
+                <div id="empty-state" class="text-center py-6 text-slate-400 text-xs">
+                    <i class="fa-solid fa-folder-open text-xl mb-1.5"></i>
+                    <p>No Data Available</p>
+                </div>
+                
+                <div id="active-dashboard" class="hidden space-y-3">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-150 grid grid-cols-2 gap-y-2 text-xs">
+                        <div><span class="text-slate-400 block text-[10px] font-bold">LAST VEHICLE:</span> <span id="lbl-veh" class="font-bold text-slate-900">--</span></div>
+                        <div><span class="text-slate-400 block text-[10px] font-bold">VENDOR:</span> <span id="lbl-ven" class="font-medium text-slate-700">--</span></div>
+                        <div><span class="text-slate-400 block text-[10px] font-bold">WEIGHT:</span> <span id="lbl-wt" class="font-bold text-emerald-600">--</span></div>
+                        <div><span class="text-slate-400 block text-[10px] font-bold">STATUS:</span> <span id="lbl-trip" class="bg-blue-100 text-blue-700 text-[10px] px-2 py-0.5 rounded-md font-bold inline-block mt-0.5">--</span></div>
+                    </div>
+                    
+                    <div class="relative bg-slate-100 rounded-xl overflow-hidden h-44 border border-slate-200 flex items-center justify-center shadow-inner">
+                        <img id="situation-img" src="" class="w-full h-full object-cover hidden">
+                        <div id="no-img-placeholder" class="text-slate-400 flex flex-col items-center gap-1 text-[11px]">
+                            <i class="fa-regular fa-image text-2xl"></i>
+                            <span>Photo uploaded nahi ahe</span>
+                        </div>
+                        <span class="absolute bottom-2 left-2 bg-slate-900/80 text-[9px] text-white px-2 py-1 rounded-md" id="lbl-time">TIME: --</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="photoModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="bg-white border border-slate-200 rounded-2xl max-w-xs w-full p-4 space-y-3 shadow-2xl">
+            <div class="text-center">
+                <i class="fa-solid fa-camera-retro text-amber-500 text-xl mb-1"></i>
+                <h3 class="text-md font-bold text-slate-800">1 Taas Purna Jhala!</h3>
+                <p class="text-xs text-slate-500">Site varil chalū par परिस्थितिcha photo update kara.</p>
+            </div>
+            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                <input type="file" id="modalFile" accept="image/*" capture="environment" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-blue-600 file:text-white cursor-pointer file:font-bold">
+                <img id="modal-preview" class="hidden w-full h-24 object-cover rounded-lg mt-2 border border-slate-200">
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button onclick="closeModal()" class="w-1/3 bg-slate-100 text-slate-600 py-2 rounded-xl text-xs font-bold">Nantar</button>
+                <button onclick="submitHourlyPhoto()" class="w-2/3 bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold shadow-md">Update Kara</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ Tumchi Google Apps Script Web App URL ithe taka ⚠️
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxM4BViFYyXarPIFB0reW0HQ0aa5mMhWVF6Y28MgKSdrnmZ1BnidPYFA6njxXQl9hrr/exec";
+
+        function switchView(viewName) {
+            const entryView = document.getElementById('view-entry');
+            const dashView = document.getElementById('view-dashboard');
+            const btnEntry = document.getElementById('btn-nav-entry');
+            const btnDash = document.getElementById('btn-nav-dashboard');
+
+            if(viewName === 'entry') {
+                entryView.classList.remove('hidden');
+                dashView.classList.add('hidden');
+                btnEntry.className = "py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition duration-200 bg-white text-blue-600 shadow-xs";
+                btnDash.className = "py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition duration-200 text-slate-500 hover:text-slate-800";
+            } else {
+                entryView.classList.add('hidden');
+                dashView.classList.remove('hidden');
+                btnEntry.className = "py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition duration-200 text-slate-500 hover:text-slate-800";
+                btnDash.className = "py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition duration-200 bg-white text-blue-600 shadow-xs";
+                renderVehicleChips();
+            }
+        }
+
+        // Storage Data
+        let totalVehiclesCount = parseInt(localStorage.getItem('totalVeh') || '0');
+        let totalTripsCount = parseInt(localStorage.getItem('totalTrips') || '0');
+        let totalWeightCount = parseFloat(localStorage.getItem('totalWt') || '0.00');
+        let vehicleTripMap = JSON.parse(localStorage.getItem('tripMap') || '{}');
+        let registeredVehiclesList = JSON.parse(localStorage.getItem('regVehList') || '[]');
+
+        document.getElementById('total-vehicles').innerText = totalVehiclesCount;
+        document.getElementById('total-trips').innerText = totalTripsCount;
+        document.getElementById('total-weight').innerText = totalWeightCount.toFixed(2);
+
+        let base64Photo = "";
+
+        function renderVehicleChips() {
+            const container = document.getElementById('vehicle-chips-container');
+            if(registeredVehiclesList.length === 0) {
+                container.innerHTML = `<span class="text-xs text-slate-400 italic py-1">Sadhya kontihi gadi list madhe nahi.</span>`;
+                return;
+            }
+            container.innerHTML = "";
+            registeredVehiclesList.forEach(veh => {
+                const chip = document.createElement('button');
+                chip.type = "button";
+                chip.className = "bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer transition flex items-center gap-1.5";
+                chip.innerHTML = `<i class="fa-solid fa-truck text-[10px] text-slate-400"></i> ${veh}`;
+                chip.onclick = () => {
+                    document.getElementById('vehicleNo').value = veh;
+                    switchView('entry');
+                    document.getElementById('vendorName').focus();
+                };
+                container.appendChild(chip);
+            });
+        }
+
+        // Independent Section Image Preview
+        function previewImage(input) {
+            const file = input.files[0];
+            if (file) {
+                document.getElementById('photo-label').innerText = "Photo Ready!";
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    base64Photo = e.target.result;
+                    const preview = document.getElementById('preview');
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 1 Taas Timer
+        let timeLeft = 3600;
+        setInterval(() => {
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            document.getElementById('countdown').innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if (timeLeft <= 0) {
+                document.getElementById('photoModal').classList.remove('hidden');
+                document.getElementById('photoModal').classList.add('flex');
+                timeLeft = 3600;
+            }
+            timeLeft--;
+        }, 1000);
+
+        function closeModal() {
+            document.getElementById('photoModal').classList.remove('flex');
+            document.getElementById('photoModal').classList.add('hidden');
+        }
+
+        // 1. Vehicle Form Submit (No image field included here to prevent confusion)
+        document.getElementById('intercartingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if(GOOGLE_SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) { alert("Please set Apps Script URL!"); return; }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Saving Data...`;
+
+            const vehicleNo = document.getElementById('vehicleNo').value.trim().toUpperCase();
+            const vendorName = document.getElementById('vendorName').value.trim();
+            const tonnage = parseFloat(document.getElementById('tonnage').value);
+
+            if (!registeredVehiclesList.includes(vehicleNo)) {
+                registeredVehiclesList.push(vehicleNo);
+                localStorage.setItem('regVehList', JSON.stringify(registeredVehiclesList));
+                localStorage.setItem('totalVeh', ++totalVehiclesCount);
+            }
+
+            if (vehicleTripMap[vehicleNo]) { vehicleTripMap[vehicleNo] += 1; } 
+            else { vehicleTripMap[vehicleNo] = 1; }
+            const currentTrip = vehicleTripMap[vehicleNo];
+
+            localStorage.setItem('tripMap', JSON.stringify(vehicleTripMap));
+            localStorage.setItem('totalTrips', ++totalTripsCount);
+            localStorage.setItem('totalWt', totalWeightCount + tonnage);
+            
+            localStorage.setItem('lastVeh', vehicleNo);
+            localStorage.setItem('lastVen', vendorName);
+            localStorage.setItem('lastWt', tonnage.toFixed(2));
+            localStorage.setItem('lastTrip', "Trip " + currentTrip);
+            localStorage.setItem('lastPhoto', ""); // Entry madhe photo blank rahil
+
+            sendToGoogleSheet({
+                vehicleNo: vehicleNo,
+                vendorName: vendorName,
+                tonnage: tonnage,
+                trip: currentTrip,
+                photoData: ""
+            });
+        });
+
+        // 2. Fattha Separate Situation Photo Submit Logic
+        function submitIndependentPhoto() {
+            if(!base64Photo) {
+                alert("Krupa karun आधी Camera vrun photo click kara!");
+                return;
+            }
+            const photoBtn = document.getElementById('photoBtn');
+            photoBtn.disabled = true;
+            photoBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Photo Uploading...`;
+
+            localStorage.setItem('lastVeh', "SITE_MONITOR");
+            localStorage.setItem('lastVen', "GENERAL_SITUATION");
+            localStorage.setItem('lastWt', "0.00 MT");
+            localStorage.setItem('lastTrip', "SITUATION_UPDATE");
+            localStorage.setItem('lastPhoto', base64Photo);
+
+            sendToGoogleSheet({
+                vehicleNo: "SITE_MONITOR",
+                vendorName: "GENERAL_SITUATION",
+                tonnage: 0,
+                trip: 0,
+                photoData: base64Photo
+            });
+        }
+
+        // Hourly PopUp Submit
+        function submitHourlyPhoto() {
+            const fileInput = document.getElementById('modalFile');
+            if(!fileInput.files[0]) { alert("Click Photo First!"); return; }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                sendToGoogleSheet({
+                    vehicleNo: "SITE_ALERT",
+                    vendorName: "HOURLY_MONITOR",
+                    tonnage: 0,
+                    trip: 0,
+                    photoData: e.target.result
+                });
+            }
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+
+        function sendToGoogleSheet(payload) {
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                alert("✅ Successfully updated on Google Sheet!");
+                window.location.reload();
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Connection Error!");
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('photoBtn').disabled = false;
+            });
+        }
+
+        // On Load Hydration
+        window.addEventListener('load', () => {
+            const lastVeh = localStorage.getItem('lastVeh');
+            if(lastVeh) {
+                document.getElementById('empty-state').classList.add('hidden');
+                document.getElementById('active-dashboard').classList.remove('hidden');
+                
+                document.getElementById('lbl-veh').innerText = lastVeh;
+                document.getElementById('lbl-ven').innerText = localStorage.getItem('lastVen');
+                document.getElementById('lbl-wt').innerText = localStorage.getItem('lastWt');
+                document.getElementById('lbl-trip').innerText = localStorage.getItem('lastTrip');
+                
+                const savedPhoto = localStorage.getItem('lastPhoto');
+                if(savedPhoto) {
+                    const img = document.getElementById('situation-img');
+                    img.src = savedPhoto;
+                    img.classList.remove('hidden');
+                    document.getElementById('no-img-placeholder').classList.add('hidden');
+                } else {
+                    document.getElementById('situation-img').classList.add('hidden');
+                    document.getElementById('no-img-placeholder').classList.remove('hidden');
+                }
+                document.getElementById('lbl-time').innerText = `UPDATED: ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+            }
+            renderVehicleChips();
+        });
+    </script>
+</body>
+</html>
